@@ -1,3 +1,4 @@
+#if MELOX_IOS_27_SDK
 import SwiftUI
 
 @available(iOS 27.1, *)
@@ -144,3 +145,4 @@ struct NowPlayingAdaptiveView: View {
         .accessibilityAddTraits(page == destination ? .isSelected : [])
     }
 }
+#endif

@@ -171,7 +171,7 @@ struct ArtistDetailView: View {
             }
             .accessibilityLabel("ui.common.more")
         }
-        .sharedBackgroundVisibility(.visible)
+        .adaptiveSharedBackgroundVisibility(.visible)
     }
 
     private func handlePlayTap() {

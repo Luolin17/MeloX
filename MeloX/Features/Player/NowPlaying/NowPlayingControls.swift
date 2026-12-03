@@ -14,7 +14,7 @@ struct NowPlayingProgressControl: View {
                 in: 0...progressMaximum,
                 onEditingChanged: { scrub.editing($0, player: player) }
             )
-            .sliderThumbVisibility(.hidden)
+            .adaptiveHiddenSliderThumb()
             .tint(.white)
             .accessibilityLabel("ui.scrub.position(for: player)")
             .accessibilityValue(

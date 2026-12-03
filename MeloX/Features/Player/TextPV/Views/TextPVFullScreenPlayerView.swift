@@ -14,6 +14,7 @@ struct TextPVFullScreenPlayerView: View {
 
     var body: some View {
         Group {
+            #if MELOX_IOS_27_SDK
             if #available(iOS 27.1, *) {
                 ArrangementView {
                     chrome
@@ -27,6 +28,12 @@ struct TextPVFullScreenPlayerView: View {
                     chrome
                 }
             }
+            #else
+            ZStack {
+                lyricsContent
+                chrome
+            }
+            #endif
         }
         .background {
             Color.black.ignoresSafeArea()

@@ -17,6 +17,7 @@ struct SkylineLyricsView: View {
 
     var body: some View {
         Group {
+            #if MELOX_IOS_27_SDK
             if #available(iOS 27.1, *) {
                 ArrangementView {
                     focusedLyrics
@@ -30,6 +31,12 @@ struct SkylineLyricsView: View {
                     focusedLyrics
                 }
             }
+            #else
+            ZStack {
+                ambientLyrics
+                focusedLyrics
+            }
+            #endif
         }
         .background {
             skylineBackground

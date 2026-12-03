@@ -153,7 +153,7 @@ struct TabletMiniPlayerView: View {
                 ),
                 in: 0...duration(for: song)
             )
-            .sliderThumbVisibility(.hidden)
+            .adaptiveHiddenSliderThumb()
             .tint(.primary)
             .accessibilityLabel("ui.player.progress")
 

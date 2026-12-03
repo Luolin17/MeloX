@@ -10,8 +10,6 @@
 		A1D0AD000000000000000001 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = A1D0AD000000000000000003 /* GRDB */; };
 		ACDD00000000000000000001 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = ACDD00000000000000000004 /* ZIPFoundation */; };
 		ACDD00000000000000000002 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = ACDD00000000000000000004 /* ZIPFoundation */; };
-		B1000000000000000000000B /* MeloX Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* MeloX Watch App.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		B10000000000000000000010 /* QRCode in Frameworks */ = {isa = PBXBuildFile; productRef = B10000000000000000000012 /* QRCode */; };
 		C20000000000000000000001 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = C20000000000000000000003 /* NukeUI */; };
 		CDCDC02B263846DD93AAF886 /* MeloXLyricsWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2572AEB5A5B04809878AE645 /* MeloXLyricsWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D3000000000000000000000B /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = A1D0AD000000000000000003 /* GRDB */; };
@@ -27,13 +25,6 @@
 			remoteGlobalIDString = 1CC9813243AD4097A843BDAE;
 			remoteInfo = MeloXLyricsWidget;
 		};
-		B1000000000000000000000D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 6DB1D87A300F5FA000FB3AEE /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = B10000000000000000000001;
-			remoteInfo = "MeloX Watch App";
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -48,23 +39,11 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B1000000000000000000000C /* Embed Watch Content */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
-			dstSubfolderSpec = 16;
-			files = (
-				B1000000000000000000000B /* MeloX Watch App.app in Embed Watch Content */,
-			);
-			name = "Embed Watch Content";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2572AEB5A5B04809878AE645 /* MeloXLyricsWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MeloXLyricsWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		6DB1D882300F5FA000FB3AEE /* MeloX.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeloX.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B10000000000000000000002 /* MeloX Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MeloX Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D30000000000000000000001 /* MeloX Desktop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MeloX Desktop.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -82,13 +61,6 @@
 				Info.plist,
 			);
 			target = 6DB1D881300F5FA000FB3AEE /* MeloX */;
-		};
-		B1000000000000000000000F /* Exceptions for "MeloXWatch" folder in "MeloX Watch App" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = B10000000000000000000001 /* MeloX Watch App */;
 		};
 		D30000000000000000000002 /* Exceptions for "MeloXDesktop" folder in "MeloX Desktop" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -111,19 +83,6 @@
 		A57E00000000000000000001 /* MeloXShared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = MeloXShared;
-			sourceTree = "<group>";
-		};
-		B10000000000000000000003 /* MeloXWatch */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				B1000000000000000000000F /* Exceptions for "MeloXWatch" folder in "MeloX Watch App" target */,
-			);
-			path = MeloXWatch;
-			sourceTree = "<group>";
-		};
-		B10000000000000000000004 /* MeloXWatchShared */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MeloXWatchShared;
 			sourceTree = "<group>";
 		};
 		C2283E4B5CA041B19C10CB23 /* MeloXLiveActivityShared */ = {
@@ -173,14 +132,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B10000000000000000000006 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B10000000000000000000010 /* QRCode in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		D30000000000000000000005 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -201,8 +152,6 @@
 				6DB1D884300F5FA000FB3AEE /* MeloX */,
 				D30000000000000000000003 /* MeloXDesktop */,
 				E40000000000000000000001 /* MeloXLocalization */,
-				B10000000000000000000004 /* MeloXWatchShared */,
-				B10000000000000000000003 /* MeloXWatch */,
 				CCEB73D46F0F496D8CBFF0CE /* MeloXLyricsWidget */,
 				C2283E4B5CA041B19C10CB23 /* MeloXLiveActivityShared */,
 				6DB1D883300F5FA000FB3AEE /* Products */,
@@ -214,7 +163,6 @@
 			children = (
 				6DB1D882300F5FA000FB3AEE /* MeloX.app */,
 				D30000000000000000000001 /* MeloX Desktop.app */,
-				B10000000000000000000002 /* MeloX Watch App.app */,
 				2572AEB5A5B04809878AE645 /* MeloXLyricsWidget.appex */,
 			);
 			name = Products;
@@ -256,18 +204,15 @@
 				6DB1D880300F5FA000FB3AEE /* Resources */,
 				A1D0AD000000000000000004 /* Generate Release Notes */,
 				1B6FDCCD92FB45FD9037E16A /* Embed Foundation Extensions */,
-				B1000000000000000000000C /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				B680245FE2CA46B0B69EBFF8 /* PBXTargetDependency */,
-				B1000000000000000000000E /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				6DB1D884300F5FA000FB3AEE /* MeloX */,
 				A57E00000000000000000001 /* MeloXShared */,
-				B10000000000000000000004 /* MeloXWatchShared */,
 				C2283E4B5CA041B19C10CB23 /* MeloXLiveActivityShared */,
 				E40000000000000000000001 /* MeloXLocalization */,
 			);
@@ -280,31 +225,6 @@
 			);
 			productName = MeloX;
 			productReference = 6DB1D882300F5FA000FB3AEE /* MeloX.app */;
-			productType = "com.apple.product-type.application";
-		};
-		B10000000000000000000001 /* MeloX Watch App */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = B10000000000000000000008 /* Build configuration list for PBXNativeTarget "MeloX Watch App" */;
-			buildPhases = (
-				B10000000000000000000005 /* Sources */,
-				B10000000000000000000006 /* Frameworks */,
-				B10000000000000000000007 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				B10000000000000000000003 /* MeloXWatch */,
-				B10000000000000000000004 /* MeloXWatchShared */,
-				E40000000000000000000001 /* MeloXLocalization */,
-			);
-			name = "MeloX Watch App";
-			packageProductDependencies = (
-				B10000000000000000000012 /* QRCode */,
-			);
-			productName = "MeloX Watch App";
-			productReference = B10000000000000000000002 /* MeloX Watch App.app */;
 			productType = "com.apple.product-type.application";
 		};
 		D30000000000000000000007 /* MeloX Desktop */ = {
@@ -361,9 +281,6 @@
 							};
 						};
 					};
-					B10000000000000000000001 = {
-						CreatedOnToolsVersion = 26.6;
-					};
 					D30000000000000000000007 = {
 						CreatedOnToolsVersion = 26.6;
 					};
@@ -382,7 +299,6 @@
 			packageReferences = (
 				A1D0AD000000000000000002 /* XCRemoteSwiftPackageReference "GRDB.swift" */,
 				ACDD00000000000000000003 /* XCRemoteSwiftPackageReference "ZIPFoundation" */,
-				B10000000000000000000011 /* XCLocalSwiftPackageReference "vendor/QRCode" */,
 				F60000000000000000000003 /* XCLocalSwiftPackageReference "vendor/AudioStreaming" */,
 				C20000000000000000000002 /* XCRemoteSwiftPackageReference "Nuke" */,
 			);
@@ -393,7 +309,6 @@
 			targets = (
 				6DB1D881300F5FA000FB3AEE /* MeloX */,
 				D30000000000000000000007 /* MeloX Desktop */,
-				B10000000000000000000001 /* MeloX Watch App */,
 				1CC9813243AD4097A843BDAE /* MeloXLyricsWidget */,
 			);
 		};
@@ -408,13 +323,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		8717B4F6E49149009FCCA16D /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		B10000000000000000000007 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -492,13 +400,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B10000000000000000000005 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		D30000000000000000000004 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -509,12 +410,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		B1000000000000000000000E /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			platformFilter = ios;
-			target = B10000000000000000000001 /* MeloX Watch App */;
-			targetProxy = B1000000000000000000000D /* PBXContainerItemProxy */;
-		};
 		B680245FE2CA46B0B69EBFF8 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 1CC9813243AD4097A843BDAE /* MeloXLyricsWidget */;
@@ -611,7 +506,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -671,7 +566,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -763,86 +658,6 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		B10000000000000000000009 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 9110500;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=watchos*]" = LAW363CUU8;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = MeloXWatch/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 2.0;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-ObjC",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = azki.moye.MeloX.watchkitapp;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=watchos*]" = "MeloX watch";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Debug;
-		};
-		B1000000000000000000000A /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 9110500;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=watchos*]" = LAW363CUU8;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = MeloXWatch/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 2.0;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-ObjC",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = azki.moye.MeloX.watchkitapp;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=watchos*]" = "MeloX watch";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Release;
 		};
@@ -979,15 +794,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		B10000000000000000000008 /* Build configuration list for PBXNativeTarget "MeloX Watch App" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				B10000000000000000000009 /* Debug */,
-				B1000000000000000000000A /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		D30000000000000000000008 /* Build configuration list for PBXNativeTarget "MeloX Desktop" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1000,10 +806,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		B10000000000000000000011 /* XCLocalSwiftPackageReference "vendor/QRCode" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = vendor/QRCode;
-		};
 		F60000000000000000000003 /* XCLocalSwiftPackageReference "vendor/AudioStreaming" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = vendor/AudioStreaming;
@@ -1047,11 +849,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = ACDD00000000000000000003 /* XCRemoteSwiftPackageReference "ZIPFoundation" */;
 			productName = ZIPFoundation;
-		};
-		B10000000000000000000012 /* QRCode */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = B10000000000000000000011 /* XCLocalSwiftPackageReference "vendor/QRCode" */;
-			productName = QRCode;
 		};
 		C20000000000000000000003 /* NukeUI */ = {
 			isa = XCSwiftPackageProductDependency;

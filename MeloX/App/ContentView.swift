@@ -48,6 +48,7 @@ struct ContentView: View {
     @State private var nowPlayingSharePresentation: NeteaseSharePresentation?
     @State private var pendingMusicRoute: MusicRoute?
     @State private var isTabViewBottomAccessorySuppressed = false
+    @State private var isLegacyTabBarMinimized = false
     @State private var hasRestoredPlayback = false
     @State private var hasHandledHeartModeLaunch = false
     @State private var heartModeLaunchErrorMessage: String?
@@ -365,8 +366,8 @@ struct ContentView: View {
 
     @ViewBuilder
     private var playerAwareTabView: some View {
-        if player.currentSong != nil {
-            if #available(iOS 26.1, *) {
+        if #available(iOS 26.1, *) {
+            if player.currentSong != nil {
                 tabs
                     .tabViewBottomAccessory(
                         isEnabled: !isTabViewBottomAccessorySuppressed
@@ -375,15 +376,105 @@ struct ContentView: View {
                     }
             } else {
                 tabs
+            }
+        } else if #available(iOS 26.0, *) {
+            if player.currentSong != nil {
+                tabs
                     .tabViewBottomAccessory {
                         if !isTabViewBottomAccessorySuppressed {
                             miniPlayer
                         }
                     }
+            } else {
+                tabs
             }
+        } else if usesLegacyGlassTabBar {
+            tabs
+                .background {
+                    LegacyScrollDirectionObserver(
+                        isEnabled: !isTabViewBottomAccessorySuppressed
+                            && presentedSheet == nil
+                            && playerPresentation == nil
+                    ) { shouldMinimize in
+                        guard isLegacyTabBarMinimized != shouldMinimize else { return }
+                        isLegacyTabBarMinimized = shouldMinimize
+                    }
+                }
+                .overlay(alignment: .bottom) {
+                    if !isTabViewBottomAccessorySuppressed {
+                        LegacyFloatingGlassTabBar(
+                            tabs: displayedPrimaryTabs,
+                            selectedTab: selectedTab,
+                            isMinimized: isLegacyTabBarMinimized,
+                            hasMiniPlayer: player.currentSong != nil,
+                            onSelectTab: handleLegacyTabSelection,
+                            onExpand: { isLegacyTabBarMinimized = false }
+                        ) {
+                            miniPlayer
+                        }
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
+                }
+                .ignoresSafeArea(.keyboard, edges: .bottom)
+                .animation(.easeInOut(duration: 0.2), value: isTabViewBottomAccessorySuppressed)
+                .onChange(of: selectedTab) { _, _ in
+                    isLegacyTabBarMinimized = false
+                }
+        } else if player.currentSong != nil {
+            tabs
+                .overlay(alignment: .bottom) {
+                    if !isTabViewBottomAccessorySuppressed {
+                        legacyTabletFloatingMiniPlayer
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
+                }
+                .ignoresSafeArea(.keyboard, edges: .bottom)
+                .animation(.easeInOut(duration: 0.2), value: isTabViewBottomAccessorySuppressed)
         } else {
             tabs
         }
+    }
+
+    private var usesLegacyGlassTabBar: Bool {
+        if #available(iOS 26.0, *) {
+            return false
+        }
+        return !usesTabletNavigation
+    }
+
+    private var legacyBottomScrollInset: CGFloat {
+        if #available(iOS 26.0, *) {
+            return 0
+        }
+        guard !isTabViewBottomAccessorySuppressed else { return 0 }
+        if usesTabletNavigation {
+            return player.currentSong != nil ? 80 : 0
+        }
+        if isLegacyTabBarMinimized {
+            return 72
+        }
+        return player.currentSong != nil ? 140 : 76
+    }
+
+    private func handleLegacyTabSelection(_ tab: AppTab) {
+        if tab == selectedTab {
+            navigationPaths[tab] = NavigationPath()
+            if tab == .search {
+                search.isPresented = true
+            }
+        } else {
+            selectedTab = tab
+        }
+        isLegacyTabBarMinimized = false
+    }
+
+    private var legacyTabletFloatingMiniPlayer: some View {
+        miniPlayer
+            .legacyGlassSurface(
+                in: RoundedRectangle(cornerRadius: 20, style: .continuous)
+            )
+            .padding(.horizontal, 16)
+            .padding(.bottom, 12)
     }
 
     @ViewBuilder
@@ -397,7 +488,8 @@ struct ContentView: View {
         } else {
             MiniPlayerView(
                 artworkTransitionID: playerTransitionID,
-                artworkTransitionNamespace: playerTransitionNamespace
+                artworkTransitionNamespace: playerTransitionNamespace,
+                legacyIsInline: usesLegacyGlassTabBar && isLegacyTabBarMinimized
             ) {
                 presentPlayer()
             }
@@ -502,7 +594,7 @@ struct ContentView: View {
             }
             .frame(maxWidth: .infinity, minHeight: 44)
         }
-        .tabBarMinimizeBehavior(usesTabletNavigation ? .never : .onScrollDown)
+        .adaptiveTabBarMinimizeBehavior(usesTabletNavigation: usesTabletNavigation)
         .environment(\.musicUsesSidebar, usesTabletNavigation)
         .environment(\.musicNavigationNamespace, musicNavigationNamespace)
     }
@@ -510,6 +602,12 @@ struct ContentView: View {
     private func tabNavigationStack(for tab: AppTab) -> some View {
         NavigationStack(path: navigationPathBinding(for: tab)) {
             tabRoot(for: tab)
+                .toolbarVisibility(usesLegacyGlassTabBar ? .hidden : .automatic, for: .tabBar)
+                .contentMargins(
+                    .bottom,
+                    legacyBottomScrollInset,
+                    for: .scrollContent
+                )
                 .toolbar {
                     primaryToolbar(for: tab)
                 }

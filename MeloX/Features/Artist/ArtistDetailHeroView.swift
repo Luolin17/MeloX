@@ -107,14 +107,14 @@ struct ArtistDetailHeroView: View {
     }
 
     private var actionButtons: some View {
-        GlassEffectContainer(spacing: 20) {
+        AdaptiveGlassEffectContainer(spacing: 20) {
             HStack(spacing: 20) {
                 Button(action: onShowInfo) {
                     Image(systemName: "info")
                         .font(.title3.weight(.semibold))
                         .frame(width: 28, height: 28)
                 }
-                .buttonStyle(.glass)
+                .adaptiveGlassButtonStyle()
                 .buttonBorderShape(.circle)
                 .controlSize(.large)
                 .accessibilityLabel("ui.artist.info.title")
@@ -124,7 +124,7 @@ struct ArtistDetailHeroView: View {
                         .font(.title.weight(.bold))
                         .frame(width: 44, height: 44)
                 }
-                .buttonStyle(.glassProminent)
+                .adaptiveGlassButtonStyle(prominent: true)
                 .buttonBorderShape(.circle)
                 .controlSize(.large)
                 .tint(primaryActionBackground)
@@ -137,7 +137,7 @@ struct ArtistDetailHeroView: View {
                         .font(.title3.weight(.semibold))
                         .frame(width: 28, height: 28)
                 }
-                .buttonStyle(.glass)
+                .adaptiveGlassButtonStyle()
                 .buttonBorderShape(.circle)
                 .controlSize(.large)
                 .disabled(isChangingFollowState || !canFollow)

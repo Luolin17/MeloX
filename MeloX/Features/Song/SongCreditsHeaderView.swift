@@ -43,7 +43,7 @@ struct SongCreditsHeaderView: View {
                 .font(.headline)
                 .frame(minWidth: 196, minHeight: 30)
             }
-            .buttonStyle(.glass)
+            .adaptiveGlassButtonStyle()
             .buttonBorderShape(.capsule)
             .controlSize(.large)
             .padding(.top, 18)

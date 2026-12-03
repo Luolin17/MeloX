@@ -144,12 +144,17 @@ struct NowPlayingView: View {
             viewportSize = size
         }
         .onGeometryChange(for: Bool.self) { proxy in
+            #if MELOX_IOS_27_SDK
             if #available(iOS 27.1, *) {
                 // Keep the inner-display layout stable while the fold flattens.
                 !proxy.reservedRegions(kind: .division, options: .includeInactive).isEmpty
             } else {
                 false
             }
+            #else
+            let _ = proxy
+            return false
+            #endif
         } action: { hasDivision in
             hasDisplayDivision = hasDivision
         }

@@ -18,6 +18,7 @@ struct NowPlayingTabletView: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
+            #if MELOX_IOS_27_SDK
             if #available(iOS 27.1, *), hasDisplayDivision {
                 NowPlayingAdaptiveView(
                     page: $page,
@@ -41,6 +42,16 @@ struct NowPlayingTabletView: View {
                 }
                 .transition(.opacity)
             }
+            #else
+            GeometryReader { proxy in
+                let layout = NowPlayingTabletLayout(viewport: proxy.size)
+
+                standardPlayer(layout: layout)
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+                    .clipped()
+            }
+            .transition(.opacity)
+            #endif
         }
     }
 
@@ -90,7 +101,7 @@ struct NowPlayingTabletView: View {
                         .frame(width: 44, height: 44)
                 }
                 .buttonStyle(.plain)
-                .glassEffect(.clear.interactive(), in: .circle)
+                .adaptiveClearInteractiveGlass(in: Circle())
                 .accessibilityLabel("ui.player.collapse")
                 .accessibilityIdentifier("tablet-player-collapse")
 
@@ -100,7 +111,7 @@ struct NowPlayingTabletView: View {
 
             Spacer(minLength: 0)
 
-            GlassEffectContainer(spacing: 12) {
+            AdaptiveGlassEffectContainer(spacing: 12) {
                 HStack(spacing: 12) {
                     FloatingLyricsButton()
 
@@ -119,7 +130,7 @@ struct NowPlayingTabletView: View {
                                     .frame(width: 44, height: 44)
                             }
                             .buttonStyle(.plain)
-                            .glassEffect(.clear.interactive(), in: .circle)
+                            .adaptiveClearInteractiveGlass(in: Circle())
                             .accessibilityLabel(
                                 settings.lyricsStyle == .textPV
                                     ? L10n.string("ui.settings.lyrics.style.text_pv")

@@ -92,10 +92,16 @@ final class SongRecognitionAudioRecorder {
         do {
             let category: AVAudioSession.Category =
                 maximumDuration == nil ? .playAndRecord : .record
+            let bluetoothOption: AVAudioSession.CategoryOptions
+            if #available(iOS 26.0, *) {
+                bluetoothOption = .allowBluetoothHFP
+            } else {
+                bluetoothOption = .allowBluetooth
+            }
             let options: AVAudioSession.CategoryOptions =
                 maximumDuration == nil
-                ? [.allowBluetoothHFP, .defaultToSpeaker]
-                : [.allowBluetoothHFP]
+                ? [bluetoothOption, .defaultToSpeaker]
+                : [bluetoothOption]
             try session.setCategory(
                 category,
                 mode: .measurement,

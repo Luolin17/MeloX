@@ -194,14 +194,14 @@ private struct PodcastPrimaryActions: View {
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        GlassEffectContainer(spacing: 14) {
+        AdaptiveGlassEffectContainer(spacing: 14) {
             HStack(spacing: 14) {
                 Button(action: onPlay) {
                     Label("ui.common.play", systemImage: "play.fill")
                         .font(.title3.weight(.bold))
                         .frame(minWidth: 116)
                 }
-                .buttonStyle(.glassProminent)
+                .adaptiveGlassButtonStyle(prominent: true)
                 .buttonBorderShape(.capsule)
                 .controlSize(.large)
                 .tint(primaryActionBackground)
@@ -225,7 +225,7 @@ private struct PodcastPrimaryActions: View {
                     }
                     .frame(width: 30, height: 30)
                 }
-                .buttonStyle(.glass)
+                .adaptiveGlassButtonStyle()
                 .buttonBorderShape(.circle)
                 .controlSize(.large)
                 .disabled(isSubscribing)

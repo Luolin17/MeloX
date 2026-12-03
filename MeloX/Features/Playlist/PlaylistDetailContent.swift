@@ -361,7 +361,7 @@ struct MusicCollectionPrimaryActions: View {
     @Environment(\.musicCollectionDetailMetrics) private var detailMetrics
 
     var body: some View {
-        GlassEffectContainer(spacing: detailMetrics.usesAdaptiveHeader ? 10 : 14) {
+        AdaptiveGlassEffectContainer(spacing: detailMetrics.usesAdaptiveHeader ? 10 : 14) {
             HStack(spacing: detailMetrics.usesAdaptiveHeader ? 10 : 14) {
                 Button {
                     Task {
@@ -379,7 +379,7 @@ struct MusicCollectionPrimaryActions: View {
                         .font(.title2.weight(.semibold))
                         .frame(width: 30, height: 30)
                 }
-                .buttonStyle(.glass)
+                .adaptiveGlassButtonStyle()
                 .buttonBorderShape(.circle)
                 .controlSize(detailMetrics.usesAdaptiveHeader ? .regular : .large)
                 .disabled(tracks.isEmpty || isPreparingPlayback)
@@ -410,7 +410,7 @@ struct MusicCollectionPrimaryActions: View {
                     .font(detailMetrics.usesAdaptiveHeader ? .body.weight(.semibold) : .title3.weight(.bold))
                     .frame(minWidth: detailMetrics.usesAdaptiveHeader ? 76 : 116, minHeight: 30)
                 }
-                .buttonStyle(.glassProminent)
+                .adaptiveGlassButtonStyle(prominent: true)
                 .buttonBorderShape(.capsule)
                 .controlSize(detailMetrics.usesAdaptiveHeader ? .regular : .large)
                 .tint(primaryActionBackground)
@@ -424,7 +424,7 @@ struct MusicCollectionPrimaryActions: View {
                     .font(.title2.weight(.semibold))
                     .frame(width: 30, height: 30)
                 }
-                .buttonStyle(.glass)
+                .adaptiveGlassButtonStyle()
                 .buttonBorderShape(.circle)
                 .controlSize(detailMetrics.usesAdaptiveHeader ? .regular : .large)
                 .accessibilityLabel(

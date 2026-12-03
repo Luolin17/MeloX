@@ -1,12 +1,54 @@
 import SwiftUI
 
 struct MiniPlayerView: View {
-    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
+    let artworkTransitionID: String
+    let artworkTransitionNamespace: Namespace.ID
+    var legacyIsInline: Bool = false
+    let onExpand: () -> Void
+
+    var body: some View {
+        if #available(iOS 26.0, *) {
+            MiniPlayerAccessoryContainer(
+                artworkTransitionID: artworkTransitionID,
+                artworkTransitionNamespace: artworkTransitionNamespace,
+                onExpand: onExpand
+            )
+        } else {
+            MiniPlayerContentView(
+                artworkTransitionID: artworkTransitionID,
+                artworkTransitionNamespace: artworkTransitionNamespace,
+                isInline: legacyIsInline,
+                onExpand: onExpand
+            )
+        }
+    }
+}
+
+@available(iOS 26.0, *)
+private struct MiniPlayerAccessoryContainer: View {
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
+
+    let artworkTransitionID: String
+    let artworkTransitionNamespace: Namespace.ID
+    let onExpand: () -> Void
+
+    var body: some View {
+        MiniPlayerContentView(
+            artworkTransitionID: artworkTransitionID,
+            artworkTransitionNamespace: artworkTransitionNamespace,
+            isInline: placement == .inline,
+            onExpand: onExpand
+        )
+    }
+}
+
+private struct MiniPlayerContentView: View {
+    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(PlayerStore.self) private var player
 
     let artworkTransitionID: String
     let artworkTransitionNamespace: Namespace.ID
+    let isInline: Bool
     let onExpand: () -> Void
 
     var body: some View {
@@ -101,10 +143,6 @@ struct MiniPlayerView: View {
                 Task { await player.next() }
             }
         }
-    }
-
-    private var isInline: Bool {
-        placement == .inline
     }
 
     private var artworkSize: CGFloat {
