@@ -76,6 +76,13 @@ if (( ${SDK_MAJOR:-0} > 27 || (${SDK_MAJOR:-0} == 27 && ${SDK_MINOR:-0} >= 1) ))
   EXTRA_SWIFT_FLAGS="-DMELOX_IOS_27_SDK"
 fi
 
+# Workaround (2026-12-03): Swift 6.3.3 (Xcode 26.6) crashes in the
+# EarlyPerfInliner optimization pass on the synthesized deinit of
+# SidebarAccountControl (MeloX/Shared/Components/SidebarAccountButton.swift:29)
+# when building Release with optimization on. Disable Swift optimization
+# for this unsigned test build so the optimizer crash cannot occur.
+# The IPA will be larger/slower than an optimized build; revisit when
+# building with Xcode 27, where this compiler crash may be fixed.
 xcodebuild clean build \
   -project "$PROJECT" \
   -scheme "$SCHEME" \
@@ -83,6 +90,7 @@ xcodebuild clean build \
   -destination "generic/platform=iOS" \
   -derivedDataPath "$DERIVED_DATA" \
   OTHER_SWIFT_FLAGS="\$(inherited) ${EXTRA_SWIFT_FLAGS}" \
+  SWIFT_OPTIMIZATION_LEVEL="-Onone" \
   REGISTER_APP_GROUPS=NO \
   CODE_SIGN_STYLE=Manual \
   CODE_SIGNING_ALLOWED=NO \
