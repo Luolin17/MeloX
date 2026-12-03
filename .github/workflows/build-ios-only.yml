@@ -40,10 +40,16 @@ jobs:
         run: |
           set -euo pipefail
 
+          # Pick the NEWEST Xcode 27/26 on the runner, not the oldest.
+          # GitHub's macos-26 image ships several Xcode 26.x versions, but
+          # only the newest ones have their iOS platform installed.
+          # The old loop picked Xcode_26.0.1 first and failed with
+          # "iOS 26.0 is not installed" before any compilation started.
           XCODE_APP=""
-          for candidate in /Applications/Xcode_27*.app /Applications/Xcode_26*.app /Applications/Xcode.app; do
-            if [[ -d "${candidate}" ]]; then
-              XCODE_APP="${candidate}"
+          for pattern in "/Applications/Xcode_27*.app" "/Applications/Xcode_26*.app" "/Applications/Xcode.app"; do
+            latest="$(ls -d $pattern 2>/dev/null | sort -V | tail -n 1 || true)"
+            if [[ -n "${latest}" && -d "${latest}" ]]; then
+              XCODE_APP="${latest}"
               break
             fi
           done
@@ -53,9 +59,20 @@ jobs:
             exit 1
           fi
 
+          echo "Selected Xcode: ${XCODE_APP}"
           sudo xcode-select -s "${XCODE_APP}/Contents/Developer"
           xcodebuild -version
           xcodebuild -showsdks
+
+      - name: Ensure iOS platform / 确保 iOS 平台已安装
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! xcodebuild -showsdks | grep -q "iphoneos"; then
+            echo "No iOS SDK found, downloading iOS platform..."
+            sudo xcodebuild -downloadPlatform iOS
+            xcodebuild -showsdks
+          fi
 
       - name: Build unsigned IPA / 构建未签名 IPA
         shell: bash
