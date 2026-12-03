@@ -1,0 +1,104 @@
+name: Build MeloX iOS 18+ Unsigned IPA / 构建 iOS 18+ 未签名 IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_variant:
+        description: "Bundle ID variant / 包名变体"
+        required: false
+        default: "legacy"
+        type: choice
+        options:
+          - legacy
+          - testflight
+  push:
+    branches:
+      - main
+      - "*ios18*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-melox-ios-only-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_ios:
+    name: Build iOS 18+ Unsigned IPA
+    runs-on: macos-26
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout / 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Select Xcode / 选择 Xcode
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          XCODE_APP=""
+          for candidate in /Applications/Xcode_27*.app /Applications/Xcode_26*.app /Applications/Xcode.app; do
+            if [[ -d "${candidate}" ]]; then
+              XCODE_APP="${candidate}"
+              break
+            fi
+          done
+
+          if [[ -z "${XCODE_APP}" ]]; then
+            echo "::error::No Xcode installation found on runner"
+            exit 1
+          fi
+
+          sudo xcode-select -s "${XCODE_APP}/Contents/Developer"
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Build unsigned IPA / 构建未签名 IPA
+        shell: bash
+        env:
+          MELOX_BUILD_BUNDLE_VARIANT: ${{ inputs.bundle_variant || 'legacy' }}
+        run: |
+          set -euo pipefail
+          chmod +x ./build_ios_unsigned.sh
+          ./build_ios_unsigned.sh
+
+      - name: Verify IPA metadata / 校验 IPA 信息
+        shell: bash
+        run: |
+          set -euo pipefail
+          IPA="build/MeloX-iOS-unsigned.ipa"
+          TMP_DIR="$(mktemp -d)"
+          unzip -q "${IPA}" -d "${TMP_DIR}"
+          PLIST="${TMP_DIR}/Payload/MeloX.app/Info.plist"
+          BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "${PLIST}")"
+          VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "${PLIST}")"
+          BUILD_NUM="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "${PLIST}")"
+          MIN_OS="$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "${PLIST}")"
+          SIZE="$(du -sh "${IPA}" | awk '{print $1}')"
+
+          if [[ -d "${TMP_DIR}/Payload/MeloX.app/Watch" ]]; then
+            echo "::error::Unexpected Watch directory present in IPA"
+            exit 1
+          fi
+
+          {
+            echo "### MeloX iOS 18+ Unsigned IPA Build Summary"
+            echo "- **Bundle ID**: \`${BUNDLE_ID}\`"
+            echo "- **Version**: \`${VERSION} (${BUILD_NUM})\`"
+            echo "- **MinimumOSVersion**: \`${MIN_OS}\`"
+            echo "- **Watch Component**: Removed"
+            echo "- **IPA Size**: \`${SIZE}\`"
+          } >> "${GITHUB_STEP_SUMMARY}"
+          rm -rf "${TMP_DIR}"
+
+      - name: Upload unsigned IPA / 上传未签名 IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeloX-iOS18-unsigned-${{ github.run_number }}
+          path: build/MeloX-iOS-unsigned.ipa
+          retention-days: 30
+          if-no-files-found: error
