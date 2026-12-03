@@ -26,7 +26,7 @@ concurrency:
 jobs:
   build_ios:
     name: Build iOS 18+ Unsigned IPA
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 60
 
     steps:
@@ -40,19 +40,13 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Pick the NEWEST Xcode 27/26 on the runner, not the oldest.
-          # GitHub's macos-26 image ships several Xcode 26.x versions, but
-          # only the newest ones have their iOS platform installed.
-          # The old loop picked Xcode_26.0.1 first and failed with
-          # "iOS 26.0 is not installed" before any compilation started.
-          XCODE_APP=""
-          for pattern in "/Applications/Xcode_27*.app" "/Applications/Xcode_26*.app" "/Applications/Xcode.app"; do
-            latest="$(ls -d $pattern 2>/dev/null | sort -V | tail -n 1 || true)"
-            if [[ -n "${latest}" && -d "${latest}" ]]; then
-              XCODE_APP="${latest}"
-              break
-            fi
-          done
+          # Pick the HIGHEST-VERSION Xcode 27/26 on the runner by version sort
+          # (on macos-15 the newest Xcode 26 is Xcode_26.3.app; do not fall
+          # back to Xcode_26.0.1, which lacks the iOS 26.1 SDK).
+          XCODE_APP="$(ls -d /Applications/Xcode_27*.app /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [[ -z "${XCODE_APP}" && -d "/Applications/Xcode.app" ]]; then
+            XCODE_APP="/Applications/Xcode.app"
+          fi
 
           if [[ -z "${XCODE_APP}" ]]; then
             echo "::error::No Xcode installation found on runner"
@@ -99,6 +93,11 @@ jobs:
 
           if [[ -d "${TMP_DIR}/Payload/MeloX.app/Watch" ]]; then
             echo "::error::Unexpected Watch directory present in IPA"
+            exit 1
+          fi
+
+          if find "${TMP_DIR}/Payload/MeloX.app" \( -name "*.debug.dylib" -o -name "__preview.dylib" \) | grep -q .; then
+            echo "::error::Unexpected debug/preview dylib found in Release IPA"
             exit 1
           fi
 
